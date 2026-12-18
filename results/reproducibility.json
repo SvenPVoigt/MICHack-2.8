@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-17",
+  "evaluated_on": "real ground truth = C2DB reference structures for simulated STEM images; official 352-image test split",
+  "docker": {
+    "status": "built and run",
+    "detail": "docker build of the shipped Dockerfile succeeded (base pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime); `bash run.sh` in the container (CPU only, no GPU runtime on the host, cache/ used, data mounted read-only) exited 0 and its results.json test block equals results/results.json exactly. GPU training inside the container was NOT exercised."
+  },
+  "conda_environment_yml": {
+    "status": "environment created, pipeline CRASHED",
+    "detail": "`conda env create -f environment.yml` succeeded in a continuumio/miniconda3 container (CPU only); `conda run -n c2db-stem bash run.sh` then ended with exit code 139 (segmentation fault) after the validation stage of main.py, before results.json was written. Cause not diagnosed. Use the Dockerfile or a plain venv with requirements.txt."
+  },
+  "full_retrain_seed0": {
+    "status": "run",
+    "detail": "cache/ deleted in a copy of this folder, `bash run.sh` on one RTX 4090 with the development venv: both CNNs retrained (68 s + 80 s, 40 epochs each), whole run about 3.5 min. The test block of results.json equals results/results.json (max abs difference 0) in this one repeated run on the development machine; this does not prove identical weights or determinism on other hardware.",
+    "metrics": {
+      "structurematcher_match_rate": 0.8977272727272727,
+      "mae_a_A": 0.11416525843468582,
+      "structurematcher_mean_rms_A_matched": 0.1564450253210228,
+      "structurematcher_median_rms_A_matched": 0.09972147165727416,
+      "frac_matched_and_rmsd_below_0.1A": 0.44886363636363635
+    }
+  },
+  "full_retrain_seed1": {
+    "status": "run",
+    "detail": "same, with SEED=1 (CNN initialisation, shuffling and augmentation seed); retrieval weights and c-mode re-tuned on the same train hold-out. One extra seed only; this is not a confidence interval. The reported headline stays seed 0, which was fixed before seed 1 was run.",
+    "retrieval_weights": {
+      "lattice": 2,
+      "gamma": 0,
+      "Z": 0.5,
+      "embedding": 6,
+      "chem": 0.5,
+      "c_mode": "template_iso",
+      "val_structurematcher_rate": 0.9112050739957717
+    },
+    "metrics": {
+      "structurematcher_match_rate": 0.9119318181818182,
+      "mae_a_A": 0.1221659023653377,
+      "structurematcher_mean_rms_A_matched": 0.14754799472389057,
+      "structurematcher_median_rms_A_matched": 0.10261998873004534,
+      "frac_matched_and_rmsd_below_0.1A": 0.4431818181818182
+    },
+    "full_results": "results/results_seed1.json"
+  },
+  "seed1_minus_seed0": {
+    "structurematcher_match_rate": 0.014204545454545525,
+    "mae_a_A": 0.008000643930651877,
+    "structurematcher_mean_rms_A_matched": -0.008897030597132233,
+    "structurematcher_median_rms_A_matched": 0.002898517072771181,
+    "frac_matched_and_rmsd_below_0.1A": -0.005681818181818177
+  }
+}

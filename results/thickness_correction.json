@@ -1,0 +1,58 @@
+{
+  "metric_definition": "pymatgen StructureMatcher() defaults; match = fit and get_rms_dist not None; RMSD A = get_rms_dist[0]*(V_target/N_target)^(1/3), mean/median over matched; MAE a = mean |a_pred-a_target| (same logic as deliverable/extra_metrics.py)",
+  "n_test": 352,
+  "direct": {
+    "mae_a_A": 0.11416525835227276,
+    "match_rate": 0.8977272727272727,
+    "n_matched": 316,
+    "rmsd_A_mean_matched": 0.1564450376556124,
+    "rmsd_A_median_matched": 0.09972137037499382,
+    "frac_all_matched_and_below_0.1A": 0.44886363636363635
+  },
+  "thickness_corrected": {
+    "mae_a_A": 0.11416525835227276,
+    "match_rate": 0.9034090909090909,
+    "n_matched": 318,
+    "rmsd_A_mean_matched": 0.14476964176915214,
+    "rmsd_A_median_matched": 0.09161875535207945,
+    "frac_all_matched_and_below_0.1A": 0.48863636363636365
+  },
+  "common_matched": {
+    "n": 316,
+    "direct_mean": 0.1564450376556124,
+    "corrected_mean": 0.1400069800175034
+  },
+  "holdout": {
+    "n": 473,
+    "direct_rmsd_mean": 0.16987430634121417,
+    "corrected_rmsd_mean": 0.16433758265406745,
+    "direct_match_rate": 0.9069767441860465,
+    "corrected_match_rate": 0.9175475687103594,
+    "config_chosen": "radius_ratio",
+    "candidates_tried": {
+      "none": {
+        "match_rate": 0.9069767441860465,
+        "rmsd_mean": 0.16987430634121417,
+        "thick_mae": 0.41551558139534883
+      },
+      "radius_ratio": {
+        "match_rate": 0.9175475687103594,
+        "rmsd_mean": 0.16433758265406745,
+        "thick_mae": 0.3608507883079906
+      },
+      "gbr_abs": {
+        "match_rate": 0.9154334038054969,
+        "rmsd_mean": 0.16989887118390573,
+        "thick_mae": 0.3878398685281937
+      },
+      "gbr_ratio": {
+        "match_rate": 0.9154334038054969,
+        "rmsd_mean": 0.17113154435000819,
+        "thick_mae": 0.3906223928194599
+      }
+    },
+    "selection_rule": "lowest hold-out mean RMSD A among candidates losing <=2 matches vs none; GBR scored by 5-fold CV inside hold-out, final GBR refit on all hold-out pairs"
+  },
+  "selection_on_test": false,
+  "notes": "Direct retrieval rebuilt from caches with W=(0, 0, 0.5, 6, 0.5), c_mode=pred; rebuilt lattice identical to shipped for 352/352. Thickness = max-min of unwrapped Cartesian z about c/2; layers thinner than 0.05 A left unchanged."
+}

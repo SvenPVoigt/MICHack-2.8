@@ -1,0 +1,15 @@
+# base environment (python 3.11, CUDA 12.1 wheels for torch)
+torch==2.5.1
+timm==1.0.32
+numpy==2.2.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+pillow==13.0.0
+matplotlib==3.11.2
+networkx==3.6.1
+sympy==1.13.1
+requests==2.34.2
+tqdm==4.70.2
+joblib==1.6.0

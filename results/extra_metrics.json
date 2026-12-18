@@ -1,0 +1,63 @@
+{
+  "evaluated_on": "real ground truth = C2DB reference structures for simulated STEM images; official 352-image test split; computed from predictions/AI-AtomGen-cnn_retrieval-c2db_stem-test-rmse.csv.zip",
+  "definitions": {
+    "rmsd_A_headline": "HEADLINE definition (as in results.json). StructureMatcher() defaults; get_rms_dist normalised RMS x (V_target/N_target)^(1/3). pymatgen rescales both cells to equal volume and measures distances in the average lattice, so lattice-size error is removed.",
+    "rmsd_A_own_lattice": "ALTERNATIVE definition. Cartesian RMSD with each structure in its own lattice (prediction put in the target setting by get_s2_like_s1, per-species Hungarian pairing, mean displacement removed), so lattice-size error counts. Diagnostic only: depends on the origin/wrapping convention of the supplied cells. Computed for matched pairs where the mapped cell has the same site count.",
+    "rms_normalised_mean_matched": "dimensionless RMS as returned by pymatgen (CDVAE-style); not comparable to an Angstrom threshold",
+    "near_duplicate": "test structure for which StructureMatcher().fit(test, train) is True against at least one training structure of the same reduced formula"
+  },
+  "all_test": {
+    "n": 352,
+    "mae_a_A": 0.11416525835227276,
+    "match_rate": 0.8977272727272727,
+    "n_matched": 316,
+    "rms_normalised_mean_matched": 0.03949500990683765,
+    "rmsd_A_headline": {
+      "mean_matched": 0.1564450376556124,
+      "median_matched": 0.09972137037499382,
+      "frac_all_matched_and_below_0.1A": 0.44886363636363635
+    },
+    "rmsd_A_own_lattice": {
+      "n_computed": 316,
+      "mean": 0.16436752791288203,
+      "median": 0.10476725675557566,
+      "frac_all_below_0.1A": 0.42329545454545453
+    }
+  },
+  "without_near_duplicates": {
+    "n": 324,
+    "mae_a_A": 0.10825467737654323,
+    "match_rate": 0.904320987654321,
+    "n_matched": 293,
+    "rms_normalised_mean_matched": 0.04002350953781274,
+    "rmsd_A_headline": {
+      "mean_matched": 0.15886570058322194,
+      "median_matched": 0.10043846132173452,
+      "frac_all_matched_and_below_0.1A": 0.44753086419753085
+    },
+    "rmsd_A_own_lattice": {
+      "n_computed": 293,
+      "mean": 0.16699557607739202,
+      "median": 0.10601288204870894,
+      "frac_all_below_0.1A": 0.41975308641975306
+    }
+  },
+  "near_duplicates_only": {
+    "n": 28,
+    "mae_a_A": 0.18255912392857154,
+    "match_rate": 0.8214285714285714,
+    "n_matched": 23,
+    "rms_normalised_mean_matched": 0.03276238417311157,
+    "rmsd_A_headline": {
+      "mean_matched": 0.12560789688215157,
+      "median_matched": 0.09093247862123,
+      "frac_all_matched_and_below_0.1A": 0.4642857142857143
+    },
+    "rmsd_A_own_lattice": {
+      "n_computed": 23,
+      "mean": 0.13088847955629856,
+      "median": 0.09319412981003229,
+      "frac_all_below_0.1A": 0.4642857142857143
+    }
+  }
+}

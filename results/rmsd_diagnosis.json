@@ -1,0 +1,102 @@
+{
+  "direct": {
+    "n": 352,
+    "n_matched": 316,
+    "match_rate": 0.8977272727272727,
+    "mean": 0.1564450253210228,
+    "median": 0.09972147165727416,
+    "p75": 0.18534882477761716,
+    "p90": 0.3412531967365992,
+    "p95": 0.555207626142677,
+    "share_above_0p1": 0.5,
+    "share_above_0p3": 0.11708860759493671,
+    "mean_without_worst10pct": 0.10909614859500746,
+    "share_of_sum_from_worst10pct": 0.37327225877789194
+  },
+  "oracle_lattice": {
+    "n": 352,
+    "n_matched": 323,
+    "match_rate": 0.9176136363636364,
+    "mean": 0.1586685076255208,
+    "median": 0.09883986529974818,
+    "p75": 0.19045492802314584,
+    "p90": 0.3521469695122039,
+    "p95": 0.5668592832817201,
+    "share_above_0p1": 0.49226006191950467,
+    "share_above_0p3": 0.13622291021671826,
+    "mean_without_worst10pct": 0.11067831006371455,
+    "share_of_sum_from_worst10pct": 0.3715622731847355
+  },
+  "oracle_thickness": {
+    "n": 352,
+    "n_matched": 319,
+    "match_rate": 0.90625,
+    "mean": 0.08057557163017261,
+    "median": 0.0390518679963037,
+    "p75": 0.09542407005445411,
+    "p90": 0.1901224626699674,
+    "p95": 0.2746863631564419,
+    "share_above_0p1": 0.23824451410658307,
+    "share_above_0p3": 0.0438871473354232,
+    "mean_without_worst10pct": 0.047068230077754535,
+    "share_of_sum_from_worst10pct": 0.4744480084698159
+  },
+  "oracle_lattice_and_thickness": {
+    "n": 352,
+    "n_matched": 326,
+    "match_rate": 0.9261363636363636,
+    "mean": 0.07623598454303698,
+    "median": 0.0292127366596838,
+    "p75": 0.09494577167432343,
+    "p90": 0.18505949038719474,
+    "p95": 0.29842810185424795,
+    "share_above_0p1": 0.22699386503067484,
+    "share_above_0p3": 0.05214723926380368,
+    "mean_without_worst10pct": 0.04035073203120763,
+    "share_of_sum_from_worst10pct": 0.5242909376088399
+  },
+  "common_matched_direct_lattice_thickness": {
+    "n": 316,
+    "direct": 0.1564450253210228,
+    "oracle_lattice": 0.1544747215196045,
+    "oracle_thickness": 0.07616352377739272
+  },
+  "inplane_vs_z_split_direct_matched": {
+    "n_done": 316,
+    "n_matched": 316,
+    "z_share_of_total_sq_disp_pooled": 0.851039890123961,
+    "z_share_median_per_structure": 0.9555131346688646,
+    "rmsd_inplane_only_mean": 0.03958978955788184,
+    "rmsd_z_only_mean": 0.13893251868634138,
+    "note": "approximate: StructureMatcher(primitive_cell=False).get_s2_like_s1 mapping, Cartesian diffs in target lattice, translation removed; share applied to the RMSD-A value"
+  },
+  "retrieval_ceiling_oracle": {
+    "restriction": "candidates = training structures with the same anonymous reduced formula and the same number of atoms; element substitution as in Direct; true lattice and angles; template Cartesian z offsets",
+    "n_test": 352,
+    "n_candidate_pairs": 160910,
+    "median_candidates_per_test": 338.0,
+    "share_no_candidate": 0.0,
+    "share_no_matching_template": 0.008522727272727272,
+    "best_mean": 0.03344650055366512,
+    "best_median": 0.017424037036997967,
+    "share_best_below_0p1_of_all": 0.9346590909090909,
+    "share_best_below_0p1_of_those_with_match": 0.9426934097421203,
+    "direct_picked_oracle_best": 0.10888252148997135,
+    "direct_template_within_0p02_of_best": 0.2034383954154728,
+    "best_mean_on_direct_matched": 0.02714367357214676,
+    "direct_mean_on_same": 0.1564450253210228
+  },
+  "fix_of_direct_above_0p1": {
+    "n": 158,
+    "below_0p1_with_oracle_template": 148,
+    "below_0p1_with_oracle_thickness": 87,
+    "below_0p1_with_oracle_lattice": 13,
+    "below_0p1_with_oracle_lattice_and_thickness": 91
+  },
+  "sanity": {
+    "rebuilt_direct_lattice_identical_to_shipped": "352/352"
+  },
+  "corr_abs_thickness_error_vs_rmsd_direct_matched": 0.859060617642492,
+  "microscopygpt_reference_rmsd": "Neither solutions/2.8/deliverable/README.md nor data/2.8/README.md states an RMSD value for MicroscopyGPT; the data README only sets the target 'RMSD below 0.1 A'.",
+  "label": "ORACLE diagnostics use test ground truth; they are analysis-only upper bounds, not achievable results."
+}

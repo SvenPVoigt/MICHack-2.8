@@ -1,0 +1,6 @@
+_pkgs/
+__pycache__/
+data/
+run.log
+*.pyc
+/results.json

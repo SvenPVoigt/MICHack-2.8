@@ -1,0 +1,18 @@
+{
+  "description": "Image-only CNN: identical ResNet-34 pipeline, formula descriptor zeroed in training and inference; trained on the full train split (3155), one run, seed 0, no tuning. Lattice regression and class heads only; no structure is assembled because the elements are unknown without the formula.",
+  "evaluated_on": "real ground truth, official 352-image test split",
+  "n_test": 352,
+  "mae_a_A": 0.16787435192953457,
+  "mae_b_A": 0.1442096536809748,
+  "mae_c_A": 0.6321676338802684,
+  "gamma_class_acc": 0.8238636363636364,
+  "z_class_acc": 0.8721590909090909,
+  "reference_with_formula_cnn_raw": {
+    "mae_a_A": 0.1146695670756427,
+    "mae_b_A": 0.1262390601364049,
+    "mae_c_A": 0.24755104866894806,
+    "gamma_class_acc": 0.8551136363636364,
+    "z_class_acc": 0.9659090909090909,
+    "source": "results.json test.cnn_raw_lattice_regression"
+  }
+}
